@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>北大混声をさがせ</title>
+<title>ほっこんを当てろ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--hall:#0e4a3c;--deep:#08352b;--wood:#d9a566;--wood2:#b97f42;--paper:#fbfaf5;--ink:#17231f;--pop:#e8503a;--line:#cfd6cf}
@@ -30,16 +30,12 @@ select,input{border:1.5px solid #8a958f;background:#fff;color:var(--ink);padding
 .hall p{margin:6px 0 16px;max-width:42em}
 .opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;padding-bottom:18px}
 .opts label{display:grid;font-weight:700;font-size:14px}
-.seg{display:flex}
-.seg button{border-color:#fff;background:transparent;color:#fff;border-radius:0}
-.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
-.seg button[aria-pressed=true]{background:#fff;color:var(--hall)}
 .stage{background:linear-gradient(var(--deep) 0 82%,var(--wood) 82%)}
 .choir{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;padding:18px 0 20px;max-width:900px;margin:0 auto}
 .s{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;color:var(--ink)}
-.s svg{width:100%;max-width:120px;display:block;transition:transform .2s}
+.s svg{width:100%;max-width:165px;display:block;transition:transform .2s}
 .s:hover svg{transform:translateY(-3px)}
-.s .no{width:100%;max-width:130px;background:#fff;border:2px solid var(--ink);border-radius:6px;font-weight:700;text-align:center;line-height:1.3;padding:5px 3px;font-size:18px;margin-top:-6px;position:relative}
+.s .no{width:100%;max-width:165px;background:#fff;border:2px solid var(--ink);border-radius:6px;font-weight:700;text-align:center;line-height:1.3;padding:5px 3px;font-size:18px;margin-top:-6px;position:relative}
 .s .no small{display:block;font-size:13px;font-weight:500}
 .s .open{display:none}.s.on .open{display:block}.s.on .shut{display:none}
 .s.on svg{animation:sing .8s ease-in-out infinite alternate}
@@ -51,12 +47,9 @@ select,input{border:1.5px solid #8a958f;background:#fff;color:var(--ink);padding
 @media(max-width:600px){.s .no small{font-size:13px;white-space:nowrap}}
 </style>
 <header class="hall"><div class="in">
-  <h1>北大混声をさがせ</h1>
-  <p id="lead"></p>
+  <h1>ほっこんを当てろ</h1>
+  <p>同じ曲を歌う大学合唱団の中から、北大混声合唱団の歌声を当てます。番号を押して音だけで聴きくらべ、答えを選んでください。YouTubeの動画は画面の下のほうにあります。</p>
   <div class="opts">
-    <div class="seg" role="group" aria-label="遊び方">
-      <button id="m-host" aria-pressed="true">YouTubeモード</button><button id="m-solo" aria-pressed="false">音声ファイルモード</button>
-    </div>
     <label>曲<select id="song"></select></label>
     <label>1団体の長さ<select id="len"><option value="8">8秒</option><option value="12" selected>12秒</option><option value="20">20秒</option></select></label>
     <button id="again">並べ替えて最初から</button>
@@ -70,7 +63,7 @@ select,input{border:1.5px solid #8a958f;background:#fff;color:var(--ink);padding
 .bar .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #msg{flex:1 1 260px;margin:0;font-weight:700;font-size:18px}
 .host{padding:24px 0}
-.host .in{display:grid;gap:28px;max-width:832px}
+.host .in{display:grid;gap:200px;max-width:832px}
 .frame{width:100%;aspect-ratio:16/9;min-height:200px;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .frame>*{grid-area:1/1}.frame p{padding:16px}
@@ -117,6 +110,7 @@ select,input{border:1.5px solid #8a958f;background:#fff;color:var(--ink);padding
       <strong id="startLbl">開始位置</strong>
       <button id="minus" aria-label="開始位置を1秒早く">−1秒</button>
       <button id="plus" aria-label="開始位置を1秒遅く">＋1秒</button>
+      <button id="through">止めずに再生</button>
       <button id="here">今の位置を開始にする</button>
       <button id="copy">開始位置をコピー</button>
     </div>
@@ -124,25 +118,41 @@ select,input{border:1.5px solid #8a958f;background:#fff;color:var(--ink);padding
   </div>
 </div></section>
 
-<section class="host" id="noaudio" hidden><div class="in" style="display:block">
-  <h2>音声ファイルがまだありません</h2>
-  <p>各団体から使用許可をもらった音声を聞かせたい部分だけに切り出し、このHTMLと同じ場所に作った <code>audio</code> フォルダへ、下の名前で入れてください。北大混声と、ほかの1団体以上がそろうと遊べます。</p>
-  <ul id="need"></ul>
-</div></section>
 
-<style>
-footer{padding:24px 0 40px;font-size:14px}
-</style>
 </main>
-<footer><div class="in">合唱団の優劣を決めるものではなく、響きの違いを楽しむゲームです。動画は各団体がYouTubeで公開しているもので、北海道大学・各合唱団の公式企画ではありません。</div></footer>
 
 <script>
 /* ===== 出題データ =====
-   id    : YouTubeの動画ID（音声ファイルモードの音声は audio/動画ID.mp3）
+   id    : YouTubeの動画ID
    start : 歌い出しの秒数。画面の「開始位置をコピー」で得た内容を STARTS に貼ると全員に反映される
-   hokudai:true が正解。複数あるときは毎回どれか1つを出題する */
+   各行の start は最初から決めてある開始位置。hokudai:true が正解。複数あるときは毎回どれか1つを出題する */
 const STARTS = {"FQDz1cF3yFc":4.9,"fQu5z0gYa4k":3.4,"RyxlvgFM-_4":17.7,"j8_6whQonkA":1.8,"YuZnU6QRv0c":2.6,"W6JaM1IaCdw":1.4,"Pxi5cv-lhSg":1.5,"avjflwIoz6c":11.5,"vbgGEkQJsNE":24.3,"jkKg991h6IA":0.8,"F9DRLEbbAd4":1.7,"QP_u3TzMm-8":1.8,"weU7J5aGs7s":0.4,"9W75zZdAJz8":8.4,"7vt2Mwp27b4":7.8,"Lq7QLDfY8k8":3.5,"5Jo1w2z-BCU":1.1,"zd_we1Dfohw":1.8,"IL-wI2QY39E":0.5,"9MGzbK4pdl8":6.3,"jYQKfQNGxso":4.4};
 const SONGS = [
+ {title:'果て（相澤直人）', list:[
+  {id:'UmDBAIeO5lo',name:'北海道大学混声合唱団',info:'第64回定期演奏会 2026年2月',hokudai:true},
+  {id:'qNqnxlBaZbA',name:'北海道大学混声合唱団',info:'第78回コーラスフェスティバル 2025年6月',hokudai:true},
+  {id:'vrXvDplHMlQ',name:'東北大学混声合唱団',info:'第64回定期演奏会 2023年12月'},
+  {id:'bHAgaRHphgc',name:'成蹊大学混声合唱団',info:'第3回大学合唱団オンライン合唱祭 出展作品'},
+  {id:'-eHN9TT7kmU',name:'宇都宮大学混声合唱団',info:'第58回定期演奏会 2026年3月',start:635},
+  {id:'Z6TYvFCnGiU',name:'東京大学コーロ・ソーノ合唱団',info:'「遊声」第25回記念演奏会 2022年7月'}]},
+ {title:'わが抒情詩（千原英喜）', list:[
+  {id:'OdlozDnHE9k',name:'北海道大学混声合唱団',info:'スプリングコンサート 2025年4月',hokudai:true},
+  {id:'3m2Q9fpjbXc',name:'佐賀大学コーロ・カンフォーラ',info:'第57回発表会 2025年12月'},
+  {id:'MH478miKgZg',name:'名古屋大学混声合唱団',info:'第67回定期演奏会'},
+  {id:'8KrQlHkGxhY',name:'岡山大学グリークラブ',info:'OSCA交歓会 2025年10月'},
+  {id:'ZIsFufWgcqw',name:'茨城大学混声合唱団',info:'第71回定期演奏会'}]},
+ {title:'しあわせよカタツムリにのって（信長貴富）', list:[
+  {id:'tX72q0WaCao',name:'北海道大学混声合唱団',info:'第63回定期演奏会 2025年2月',hokudai:true},
+  {id:'vOUZNYpD1fw',name:'京大合唱団',info:'Summer Concert 2025年7月'},
+  {id:'kJuR4dc3COU',name:'京都産業大学混声合唱部ニポポ',info:'第49回定期演奏会 2026年2月'},
+  {id:'kpF4mwsaZac',name:'上智大学アマデウスコール',info:'第71回東京都合唱祭 2016年7月'},
+  {id:'x7WR0myVR3M',name:'国際基督教大学 ICU Glee Club',info:'2020年公開'}]},
+ {title:'はるまち（瑞慶覧尚子）', list:[
+  {id:'9VSlvU70on0',name:'北海道大学混声合唱団',info:'第63回定期演奏会 2025年2月',hokudai:true},
+  {id:'LLnvbVch6LQ',name:'岡山大学グリークラブ',info:'第72回定期演奏会 2025年12月'},
+  {id:'kKdSzAvbvfU',name:'法政大学アカデミー合唱団',info:'アーリーサマーコンサート 2026年6月'},
+  {id:'95zoepYbUxA',name:'京都大学医学部メディカルコール',info:'第63回定期演奏会 2024年11月'},
+  {id:'S0Dy-nX31jw',name:'一橋大学津田塾大学ユマニテ',info:'ジョイントコンサート 2023年6月'}]},
  {title:'夢みたものは（木下牧子）', list:[
   {id:'F9DRLEbbAd4',name:'北海道大学混声合唱団',info:'第56回定期演奏会 2018年',hokudai:true},
   {id:'YuZnU6QRv0c',name:'北海道大学混声合唱団',info:'第61回定期演奏会 2023年',hokudai:true},
@@ -175,10 +185,10 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const KEY='hokukon-starts';
 let starts={...STARTS};
 try{Object.assign(starts,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const startOf=e=>starts[e.id]??0;
+const startOf=e=>starts[e.id]??e.start??0;
 
-let mode='host',order=[],cur=-1,on=-1,pick=-1,done=false,votes=[],heard=new Set(),round=0;
-let yt=null,ytReady=false,ytWait=null,audio=null,timer=0;
+let order=[],cur=-1,on=-1,pick=-1,done=false,votes=[],heard=new Set(),round=0;
+let yt=null,ytReady=false,ytWait=null;
 const song=()=>SONGS[$('song').value|0];
 const len=()=>+$('len').value;
 const answerNo=()=>order.findIndex(e=>e.hokudai);
@@ -215,26 +225,16 @@ function draw(){
     if(hit)b.lastChild.append(el('small','','北大'));
     b.setAttribute('aria-label',`${i+1}番を再生${heard.has(i)?'（再生済み）':''}${i===pick?'（選択中）':''}${hit?'（正解）':''}`);
   });
-  $('m-host').setAttribute('aria-pressed',mode==='host');$('m-solo').setAttribute('aria-pressed',mode==='solo');
-  $('lead').textContent=mode==='host'
-    ?'同じ曲を歌う大学合唱団の中から、北大混声合唱団の歌声を当てます。番号を押して音だけで聴きくらべ、答えを選んでください。YouTubeの動画は画面の下のほうにあります。'
-    :'同じ曲を歌う大学合唱団の中から、北大混声合唱団の歌声を当てます。番号を押して聴きくらべ、最後に1つ選んでください。';
-  const playable=order.length>1;
-  $('host').hidden=mode!=='host';$('noaudio').hidden=mode!=='solo'||playable;
   $('stop').disabled=on<0;
-  $('answer').hidden=!playable;
-  $('answer').disabled=done||(mode==='solo'&&pick<0);
-  $('answer').textContent=mode==='solo'&&pick>=0&&!done?`${pick+1}番で答え合わせ`:'答え合わせ';
-  $('msg').textContent=!playable?'':done?'番号を押すと、もう一度聴けます。'
+  $('answer').disabled=done;
+  $('msg').textContent=done?'番号を押すと、もう一度聴けます。'
     :on>=0?`${on+1}番を再生しています`
-    :mode==='solo'?(pick<0?`番号を押して聴いてください（全${order.length}団体）`:`いま選んでいるのは${pick+1}番です。最後に聴いた番号が答えになります。`)
     :`番号を押して聴いてください（全${order.length}団体、再生済み${heard.size}）`;
   $('startLbl').textContent=cur<0?'開始位置':`${cur+1}番の開始位置 ${startOf(order[cur])}秒`;
-  for(const i of['minus','plus','here'])$(i).disabled=cur<0;
+  for(const i of['minus','plus','here','through'])$(i).disabled=cur<0;
   const keep=$('vp').value;
   $('vp').replaceChildren(...order.map((_,i)=>{const o=el('option','',`${i+1}番`);o.value=i;return o}));
   if(keep&&+keep<order.length)$('vp').value=keep;
-  $('mineL').hidden=mode!=='host';
   $('mine').replaceChildren(...['選ぶ',...order.map((_,i)=>`${i+1}番`)].map((t,i)=>{const o=el('option','',t);o.value=i-1;return o}));
   $('mine').value=pick;$('mine').disabled=done;
   $('votes').replaceChildren(...votes.map((v,k)=>{
@@ -257,20 +257,12 @@ function results(){
 
 /* ---- 再生 ---- */
 function halt(){
-  clearTimeout(timer);
-  if(audio){audio.pause();audio=null}
   if(yt&&ytReady)try{yt.pauseVideo()}catch(e){}
   ytWait=null;on=-1;
 }
 function press(i){
-  if(mode==='solo'&&on===i){halt();draw();return}
   halt();cur=on=i;heard.add(i);$('ytmsg').textContent='';
-  if(mode==='solo'){
-    if(!done)pick=i;
-    const a=audio=new Audio('audio/'+order[i].id+'.mp3');
-    const end=()=>{if(audio===a){halt();draw()}};
-    a.onended=end;a.play().then(()=>{if(audio===a)timer=setTimeout(end,len()*1000)},end);
-  }else playYT(order[i]);
+  playYT(order[i]);
   draw();
 }
 function playYT(e){
@@ -288,7 +280,6 @@ window.onYouTubeIframeAPIReady=()=>{
   yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{rel:0,playsinline:1,origin:location.origin},events:{
     onReady(){ytReady=true;if(ytWait){yt.loadVideoById(ytWait);ytWait=null}},
     onStateChange(ev){
-      if(mode!=='host')return;
       if(ev.data===0||ev.data===2){on=-1;draw()}
       if(ev.data===1&&cur>=0){on=cur;draw()}},
     onError(ev){const e=order[cur];on=-1;
@@ -303,37 +294,23 @@ function setStart(v){
   draw();
 }
 
-/* ---- 音声ファイルがあるか ---- */
-const has={};
-const probe=id=>has[id]??=new Promise(r=>{const a=new Audio();a.preload='metadata';
-  a.onloadedmetadata=()=>r(true);a.onerror=()=>r(false);a.src='audio/'+id+'.mp3'});
-
-async function start(){
-  halt();const me=++round;
-  cur=pick=-1;done=false;votes=[];heard=new Set();order=[];
-  let list=song().list;
-  if(mode==='solo'){
-    draw();$('noaudio').hidden=true;$('msg').textContent='音源を確認しています…';
-    const ok=await Promise.all(list.map(e=>probe(e.id)));
-    if(me!==round)return;
-    $('need').replaceChildren(...list.map((e,i)=>{const li=el('li');li.append(el('code','',`audio/${e.id}.mp3`),` ${e.name}${ok[i]?'（確認できました）':''}`);return li}));
-    list=list.filter((_,i)=>ok[i]);
-  }
-  const h=list.filter(e=>e.hokudai),o=list.filter(e=>!e.hokudai);
-  if(h.length&&o.length)order=shuffle([shuffle(h)[0],...shuffle(o).slice(0,9)]);
+function start(){
+  halt();round++;
+  cur=pick=-1;done=false;votes=[];heard=new Set();
+  const list=song().list,h=list.filter(e=>e.hokudai),o=list.filter(e=>!e.hokudai);
+  order=shuffle([shuffle(h)[0],...shuffle(o).slice(0,9)]);
   draw();
 }
 
 SONGS.forEach((s,i)=>{const o=el('option','',s.title);o.value=i;$('song').append(o)});
 $('fileWarn').hidden=location.protocol!=='file:';
 $('song').onchange=$('again').onclick=start;
-$('m-host').onclick=()=>{mode='host';start()};
-$('m-solo').onclick=()=>{mode='solo';start()};
 $('mine').onchange=()=>{pick=+$('mine').value;draw()};
 $('stop').onclick=()=>{halt();draw()};
 $('answer').onclick=()=>{halt();done=true;results();draw();$('rt').focus({preventScroll:true});$('result').scrollIntoView({block:'nearest'})};
 $('minus').onclick=()=>setStart(startOf(order[cur])-1);
 $('plus').onclick=()=>setStart(startOf(order[cur])+1);
+$('through').onclick=()=>{if(ytReady&&cur>=0){on=cur;yt.loadVideoById({videoId:order[cur].id,startSeconds:startOf(order[cur])});draw()}};
 $('here').onclick=()=>{if(ytReady)setStart(yt.getCurrentTime())};
 $('copy').onclick=async()=>{const t='const STARTS = '+JSON.stringify(starts)+';';
   try{await navigator.clipboard.writeText(t);$('ytmsg').textContent='コピーしました。HTML内の「const STARTS = {};」の行と置き換えると、全員に反映されます。'}
